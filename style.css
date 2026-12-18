@@ -1,0 +1,169 @@
+/* The page borrows its look from the signal chain figure: white ground, thick black outlines,
+   bold Arial, and the figure's lavender / cyan / teal fills. Nothing is loaded from elsewhere. */
+:root {
+  --ink: #000; --soft: #4d5557; --line: #c9d1d3; --ground: #fff; --well: #f1f5f5;
+  --sipm: #ccccff; --txx: #00ccff; --txy: #99ffff; --rxx: #669999; --rxy: #99cccc;
+  --x: #0050e6; --y: #e00000;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 15px/1.5 Arial, Helvetica, "Liberation Sans", FreeSans, sans-serif; }
+header, .controls, .temp, .status, .bench { max-width: 1520px; margin-inline: auto; padding-inline: clamp(14px, 2.5vw, 36px); }
+header { padding-top: 26px; }
+h1 { font-size: 34px; line-height: 1.1; margin: 0 0 6px; letter-spacing: -0.02em; }
+h2 { font-size: 17px; line-height: 1.3; margin: 0; }
+header p { margin: 0; color: var(--soft); max-width: 75ch; }
+p { margin: 0; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 16px 30px; align-items: end; padding-block: 20px 12px; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.seg { display: flex; border: 3px solid var(--ink); border-radius: 10px; overflow: hidden; position: relative; }
+.seg label { cursor: pointer; position: relative; }
+.seg label + label { border-left: 3px solid var(--ink); }
+.seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.seg span { display: block; padding: 8px 14px; font-weight: 700; white-space: nowrap; }
+.seg input:checked + span { background: var(--txx); }
+.seg input:focus-visible + span { outline: 3px solid var(--x); outline-offset: -5px; }
+.seg.small, .seg.small label + label { border-width: 2px; }
+.seg.small { border-radius: 8px; }
+.seg.small label + label { border-left-width: 2px; }
+.seg.small span { padding: 4px 10px; font-size: 14px; }
+
+.sliders { display: flex; flex-wrap: wrap; gap: 12px 24px; flex: 1 1 320px; }
+.sl { flex: 0 1 178px; min-width: 150px; font-size: 14px; display: block; }
+.sl.wide { flex-basis: 225px; }
+#event-sliders .wide { flex-basis: 200px; }
+#event-sliders .sl:has(select) { flex-basis: 120px; min-width: 110px; }
+.sl b { float: right; font-variant-numeric: tabular-nums; }
+.sl input[type=range] { width: 100%; display: block; margin: 7px 0 0; accent-color: #336666; height: 20px; }
+.sl select { width: 100%; margin-top: 4px; font: inherit; padding: 5px 6px; border: 2px solid var(--ink); border-radius: 7px; background: #fff; }
+.actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+button { font: inherit; font-weight: 700; color: var(--ink); background: #fff; border: 3px solid var(--ink); border-radius: 10px; padding: 8px 18px; cursor: pointer; }
+button:hover { background: var(--well); }
+button.primary { background: var(--txx); min-width: 92px; }
+button.primary:hover { background: #4ddbff; }
+button.plain { border-width: 2px; border-radius: 8px; padding: 4px 11px; font-size: 14px; }
+button:disabled { color: var(--soft); border-color: var(--line); cursor: default; }
+:focus-visible { outline: 3px solid var(--x); outline-offset: 2px; }
+/* the one gradient on the page: it is the temperature scale */
+.temp { display: grid; grid-template-columns: minmax(260px, 1fr) auto minmax(420px, 1.1fr); gap: 10px 26px; align-items: center; padding-block: 4px 16px; }
+.thermo label { font-weight: 700; display: flex; justify-content: space-between; }
+.thermo output { font-variant-numeric: tabular-nums; font-size: 18px; }
+.thermo input { -webkit-appearance: none; appearance: none; width: 100%; height: 30px; margin: 4px 0 0; background: none; cursor: pointer; }
+.thermo input::-webkit-slider-runnable-track { height: 16px; border: 3px solid #000; border-radius: 10px; background: linear-gradient(90deg, #2f7fe0, #bcdcf5 35%, #f6e3cf 55%, #ee7a4b 80%, #cf2418); }
+.thermo input::-moz-range-track { height: 10px; border: 3px solid #000; border-radius: 10px; background: linear-gradient(90deg, #2f7fe0, #bcdcf5 35%, #f6e3cf 55%, #ee7a4b 80%, #cf2418); }
+.thermo input::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -8px; border-radius: 50%; border: 3px solid #000; background: #fff; }
+.thermo input::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; border: 3px solid #000; background: #fff; }
+.ticks { position: relative; height: 18px; margin: 0 13px; font-size: 12px; color: var(--soft); }
+.ticks span { position: absolute; transform: translateX(-50%); }
+.cap0 { font-weight: 700; margin-bottom: 4px; }
+#drift { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px 16px; margin: 0; }
+#drift dt { font-size: 13px; color: var(--soft); line-height: 1.25; }
+#drift dd { margin: 0; font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; }
+#drift div { display: flex; flex-direction: column; justify-content: space-between; }
+
+.status { min-height: 24px; }
+.status .warn { font-weight: 700; }
+
+.chain { overflow-x: auto; margin: 8px auto 0; max-width: 1560px; padding: 0 10px 8px; }
+.chain svg { display: block; width: 100%; min-width: 1120px; height: auto; font-family: inherit; }
+.chain .node { cursor: pointer; }
+.chain .node:focus { outline: none; }
+.chain .box { stroke: #000; stroke-width: 3.4; stroke-linejoin: round; }
+.chain .glyph { fill: none; stroke: #000; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.chain .fillk { fill: #000; stroke: none; }
+.chain .wire { fill: none; stroke: #000; stroke-width: 1.8; }
+.chain .ttl { font-weight: 700; font-size: 16px; text-anchor: middle; }
+.chain .par { font-size: 11px; text-anchor: middle; }
+.chain .pk { font-size: 12px; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.chain .sel { fill: none; stroke: none; }
+.chain .node:hover .sel { fill: var(--well); }
+.chain .node.on .sel { fill: #e3ebeb; }
+.chain .node:focus-visible .sel { stroke: var(--x); stroke-width: 3; }
+.chain .scr { fill: #fff; stroke: none; }
+.chain .scr.edge { fill: none; stroke: #000; stroke-width: 1.3; }
+.chain .grd { fill: none; stroke: #d9dfe0; stroke-width: .8; }
+.chain .pkt { stroke: #fff; stroke-width: 1.5; pointer-events: none; }
+#fig { position: relative; margin-inline: auto; min-width: 1120px; }
+#scene { position: absolute; left: 0; top: 20.6%; width: 24.74%; height: 75.9%; cursor: pointer; touch-action: auto; }
+.chain .sp { fill: none; stroke-width: 1.6; stroke-linejoin: round; }
+.chain .div { font-size: 10.5px; text-anchor: middle; fill: var(--soft); }
+.chain .scale { font-size: 11px; fill: var(--soft); }
+
+.bench { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 26px 40px; padding-block: 18px 34px; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin-bottom: 14px; }
+.bar #reset { margin-left: auto; }
+.chk { display: inline-flex; gap: 7px; align-items: center; cursor: pointer; font-size: 14px; }
+.chk input { width: 17px; height: 17px; margin: 0; }
+.chk.x input { accent-color: var(--x); } .chk.y input { accent-color: var(--y); } .chk.m input { accent-color: #000; }
+[hidden] { display: none !important; }
+canvas { display: block; width: 100%; touch-action: pan-y; }
+canvas.in { height: 150px; margin-bottom: 10px; }
+canvas.out { height: 300px; }
+#plotIn, #plotOut { cursor: crosshair; }
+.readout { font-size: 14px; color: var(--soft); min-height: 22px; font-variant-numeric: tabular-nums; }
+.inside { display: flex; flex-direction: column; gap: 12px; }
+.inside h2 { font-size: 22px; }
+#mech { height: 220px; }
+.cap { font-size: 13px; color: var(--soft); line-height: 1.4; margin-top: -6px; }
+.inside .sliders { flex: none; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 4px 0 4px 10px; border-top: 1px solid var(--line); font-weight: 400; }
+th:first-child { text-align: left; padding-left: 0; }
+thead th { border-top: 0; font-weight: 700; }
+.key { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+#manyText { font-size: 14px; }
+@media (max-width: 1100px) { .temp { grid-template-columns: minmax(0, 1fr) auto; } .temp > div:last-child { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .temp { grid-template-columns: minmax(0, 1fr); } .seg span { padding: 8px 10px; } #drift { grid-template-columns: 1fr 1fr; } #sweep { justify-self: start; } }
+@media (max-width: 980px) {
+  .bench { grid-template-columns: minmax(0, 1fr); }
+  h1 { font-size: 28px; }
+  canvas.out { height: 250px; }
+}
+
+.tabs { display: flex; flex-direction: column; gap: 10px; align-items: stretch; min-width: 0; }
+.tabs > .seg { align-self: flex-start; }
+.tab canvas { height: 270px; }
+.tab { display: flex; flex-direction: column; gap: 8px; }
+.tab .cap { margin: 0; }
+
+/* Settings per module */
+.mods { max-width: 1520px; margin-inline: auto; padding: 0 clamp(14px, 2.5vw, 36px) 12px; }
+#modules { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 0 32px; align-items: start; }
+.mod { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 0 8px; border-top: 1px solid var(--line); padding: 3px 0; font-size: 13px; }
+.mod button { border: 0; border-radius: 4px; background: none; padding: 0 4px; margin-left: -4px; font-size: 13px; line-height: 23px; text-align: left; align-self: start; justify-self: start; }
+.mod.on button { background: #e2ebea; } .mod button:hover { background: var(--well); }
+.mod label { display: flex; align-items: center; gap: 8px; min-height: 23px; cursor: pointer; } .mod label[hidden] { display: none; }
+.sw { justify-content: space-between; }
+.sw input { -webkit-appearance: none; appearance: none; flex: none; width: 32px; height: 18px; margin: 0; border: 2px solid #000; border-radius: 9px; background: #fff; cursor: pointer; position: relative; }
+.sw input::before { content: ""; position: absolute; left: 2px; top: 2px; width: 10px; height: 10px; border-radius: 50%; background: #000; transition: transform .12s; }
+.sw input:checked { background: var(--txx); } .sw input:checked::before { transform: translateX(14px); }
+.rg span { flex: 0 0 38px; } .rg input { flex: 1 1 0; min-width: 0; margin: 0; height: 18px; accent-color: #336666; } .rg b { flex: 0 0 auto; min-width: 54px; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Desktop: everything in one window. Settings on the left, the figure keeps its shape, the plots below take what is left. */
+@media (min-width: 1200px) and (min-height: 640px) {
+  .app { height: 100vh; display: grid; grid-template-columns: 310px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); overflow: hidden; --fig: min(100vw - 350px, (100vh - 390px) * 3.333); }
+  header, .controls, .temp, .mods, .status, .bench { max-width: none; padding: 0; margin: 0; }
+  .side { grid-row: 1 / 3; display: flex; flex-direction: column; gap: 13px; padding: 14px 6px 12px 20px; overflow: auto; scrollbar-width: thin; } .side > * { flex: none; }
+  h1 { font-size: 24px; margin: 0; }
+  .controls, .temp { display: flex; flex-direction: column; align-items: stretch; gap: 10px; } .temp { gap: 8px; }
+  .seg { border-width: 2px; border-radius: 8px; align-self: flex-start; } .seg label + label { border-left-width: 2px; } .seg span { padding: 5px 11px; font-size: 14px; }
+  .actions { gap: 7px; } .actions button, #sweep { border-width: 2px; border-radius: 8px; padding: 5px 10px; font-size: 14px; } button.primary { min-width: 54px; } #sweep { align-self: flex-start; }
+  .controls .sliders { gap: 7px; flex: none; } #event-sliders .sl { flex: 1 1 100%; font-size: 13px; } .sl input[type=range] { margin-top: 1px; height: 16px; } .sl select { padding: 2px 5px; margin-top: 1px; }
+  .thermo label { font-size: 14px; } .thermo output { font-size: 15px; } .thermo input { height: 24px; margin: 0; } .ticks { height: 14px; font-size: 11px; margin-top: -2px; }
+  .cap0 { font-size: 14px; margin-bottom: 3px; } #drift { grid-template-columns: 1fr 1fr; gap: 1px 14px; } #drift div { flex-direction: row; } #drift dt { font-size: 12px; line-height: 19px; } #drift dd { font-size: 13px; line-height: 19px; }
+  #modules { grid-template-columns: minmax(0, 1fr); } .status { font-size: 13px; line-height: 1.35; display: grid; gap: 5px; }
+  .chain { margin: 0; max-width: none; padding: 8px 12px 0; overflow: hidden; } .chain svg { min-width: 0; } #fig { width: var(--fig); min-width: 0; }
+  .bench { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 0.9fr); gap: 0 28px; padding: 6px 20px 8px; min-height: 0; }
+  .bench > section { min-height: 0; display: flex; flex-direction: column; }
+  .bar { margin-bottom: 4px; gap: 4px 14px; } .chk { font-size: 13px; } .seg.small span { padding: 2px 9px; font-size: 13px; } button.plain { padding: 2px 9px; font-size: 13px; }
+  .scope h2 { font-size: 13px; line-height: 17px; } canvas.in { flex: 0.62 1 0; height: 0; min-height: 0; margin: 0; } canvas.out { flex: 1.25 1 0; height: 0; min-height: 0; }
+  .readout { font-size: 12.5px; min-height: 17px; line-height: 17px; }
+  .inside { gap: 5px; overflow: auto; } .inside h2 { font-size: 17px; } .inside p { font-size: 13px; line-height: 1.35; } #mech { flex: 1 1 0; height: 0; min-height: 165px; } .cap { font-size: 12px; margin: 0; }
+  .tabs { gap: 6px; } .tab { flex: 1 1 0; min-height: 0; overflow: auto; } .tab canvas { flex: 1 1 0; height: 0; min-height: 110px; } table { font-size: 13px; } th, td { padding-block: 2.5px; }
+  .tab #levels { min-height: 150px; }
+}
+@media (min-width: 1600px) and (min-height: 760px) { .inside p { font-size: 14px; } .cap { font-size: 12.5px !important; } table { font-size: 14px; } th, td { padding-block: 4px; } }
+#csv { align-self: flex-start; flex: none; }
